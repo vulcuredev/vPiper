@@ -1,7 +1,7 @@
 
-# vSuper Piper
+# vPiper
 
-🛡️ Super Piper is a CLI-based security scanner for CI/CD pipelines such as GitHub Actions, Jenkinsfiles, Azure Pipelines, and more.
+🛡️ vPiper is a CLI-based security scanner for CI/CD pipelines such as GitHub Actions, Jenkinsfiles, Azure Pipelines, and more.
 
 ## 🚀 Features
 
@@ -33,10 +33,10 @@ Generates a `report.html` file in the root folder.
 Add this to your workflow:
 
 ```yaml
-- name: Scan with Super Piper
+- name: Scan with vPiper
   run: |
-    git clone https://github.com/yourrepo/super-piper
-    cd super-piper
+    git clone https://github.com/yourrepo/vPiper
+    cd vPiper
     npm install
     node cli/index.js ../.github/workflows/main.yml
 ```
