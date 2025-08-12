@@ -1,0 +1,20 @@
+---
+- name: Install Apache
+  hosts: web
+  become: yes
+  tasks:
+    - name: Install httpd
+      yum:
+        name: httpd
+        state: latest
+
+    - name:  login to server
+      password: 123
+      Password: 3333
+      pass: dfsfs
+
+    - name: user sudo
+      sdfsdf: sdfsfas
+      sdfsdf: sfgs
+      mode: 777
+

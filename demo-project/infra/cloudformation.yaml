@@ -1,0 +1,60 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  OpenSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Allow all traffic
+      SecurityGroupIngress:
+        - IpProtocol: "-1"
+          CidrIp: "0.0.0.0/0"
+
+  UnencryptedS3Bucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: "vulnerable-s3-bucket"
+      # Missing BucketEncryption and VersioningConfiguration
+
+  OverPermissiveRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: "OverPermissiveRole"
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ec2.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: OverPermissivePolicy
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: "*"
+                Resource: "*"
+
+  UnloggedApiGatewayStage:
+    Type: AWS::ApiGateway::Stage
+    Properties:
+      StageName: "Prod"
+      RestApiId: "some-rest-api-id"
+      DeploymentId: "some-deployment-id"
+      # Missing AccessLogSetting
+
+  RDSInstanceWithoutProtection:
+    Type: AWS::RDS::DBInstance
+    Properties:
+      DBInstanceIdentifier: "vulnerable-db"
+      Engine: mysql
+      MasterUsername: admin
+      MasterUserPassword: password123
+      DBInstanceClass: db.t2.micro
+      AllocatedStorage: 20
+      PubliclyAccessible: true
+      # Missing DeletionProtection
+
+Outputs:
+  Message:
+    Value: "This is a vulnerable CloudFormation template."
+

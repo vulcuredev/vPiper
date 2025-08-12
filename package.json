@@ -1,0 +1,16 @@
+{
+  "name": "super-piper",
+  "version": "1.0.0",
+  "description": "CI/CD pipeline security scanner",
+  "main": "cli/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "scan": "node cli/index.js"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  },
+  "bin": {
+    "superpiper": "./cli/index.js"
+  }
+}

