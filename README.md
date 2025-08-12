@@ -1,5 +1,5 @@
 
-# Vulcure Super Piper
+# vSuper Piper
 
 🛡️ Super Piper is a CLI-based security scanner for CI/CD pipelines such as GitHub Actions, Jenkinsfiles, Azure Pipelines, and more.
 
